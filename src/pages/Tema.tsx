@@ -1,4 +1,13 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+
+// Con HashRouter el hash de la URL es la ruta, así que los anclas internas se resuelven con scroll.
+function scrollToId(id: string) {
+  return (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+}
+
 import DiezTitulos from "../components/DiezTitulos";
 import { TOPICS, getTopic } from "../data/temas";
 
@@ -32,13 +41,13 @@ export default function Tema() {
         <ol className="flex flex-wrap gap-x-5 gap-y-1 text-ink/60">
           {lesson.sections.map((s) => (
             <li key={s.id}>
-              <a href={`#${s.id}`} className="hover:text-accent">
+              <a href={`#${s.id}`} onClick={scrollToId(s.id)} className="hover:text-accent">
                 {s.title.split(":")[0]}
               </a>
             </li>
           ))}
           <li>
-            <a href="#ejercicio" className="hover:text-accent">
+            <a href="#ejercicio" onClick={scrollToId("ejercicio")} className="hover:text-accent">
               Ejercicio
             </a>
           </li>
